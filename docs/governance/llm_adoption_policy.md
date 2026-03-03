@@ -1,5 +1,5 @@
 [Code Weaver](../README.md) > [Governance](README.md) > LLM Adoption Policy
-> *Version: 1.0.1 | Last Updated: 2026-03-03*
+> *Version: 1.0.2 | Last Updated: 2026-03-03*
 
 # LLM-GENERATED PRODUCT ADOPTION POLICY
 **Version 1.0 | February 2026**

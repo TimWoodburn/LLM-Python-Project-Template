@@ -1,5 +1,5 @@
 [Code Weaver](../../README.md) > [Development](README.md) > Coding Standards
-> *Version: 1.0.1 | Last Updated: 2026-03-03*
+> *Version: 1.0.2 | Last Updated: 2026-03-03*
 
 # Code Weaver Coding Standards
 
