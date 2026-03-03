@@ -1,20 +1,22 @@
-[Code Weaver](../README.md) > [Development](README.md) > Documentation Standards
-> *Version: 0.7.2 | Last Updated: 2026-02-28*
+[Code Weaver](../../README.md) > [Development](README.md) > Documentation Standards
+> *Version: 1.0.1 | Last Updated: 2026-03-03*
 
 # Documentation Standards
 
 This document defines the standards for writing, organizing, and maintaining documentation in Code Weaver.
 
 ## 1. Principles
-1.  **Single Source of Truth**: Do not duplicate information. Link to the authoritative source.
-2.  **Navigable**: Every page must have Breadcrumbs and a Footer.
-3.  **Verifiable**: Documentation is treated as code and validated via scripts.
+1.  **breadcrumbs**: Documents serve as explicit "breadcrumbs" for subsequent LLM sessions and junior engineers. Write them to be easily adoption-able.
+2.  **Single Source of Truth**: Do not duplicate information. Link to the authoritative source.
+3.  **Navigable**: Every page must have Breadcrumbs at the top and a Footer linking back to `README.md`. Every subdirectory must have an `index/README.md` file.
+4.  **Verifiable**: Documentation is treated as code and validated via scripts.
 
 ## 2. Structure & Hierarchy
-*   **README.md**: Entry point for the module/directory.
+*   **README.md**: Entry point for every module/directory. **Mandatory** for all subdirectories.
 *   **development/**: Guides for contributors (Coding Standards, Setup).
 *   **governance/**: Policies, Reviews, and RFCs.
-*   **reference/**: deeply technical details (API, Architecture).
+*   **reference/**: deeply technical details. 
+    *   *Note*: Architecture documents must *only* focus on high-level design. Exclude low-level implementation details.
 
 ## 3. Formatting Rules
 
@@ -64,4 +66,4 @@ See **[Utility Scripts](utilities.md)** for detailed usage.
 
 ---
 
-[Back to Development](README.md) | [Back to Documentation Index](../README.md)
+[Back to Development](README.md) | [Back to Documentation Index](../../README.md)

@@ -1,11 +1,11 @@
-[Code Weaver](../README.md) > [Development](README.md) > Coding Standards
-> *Version: 0.7.2 | Last Updated: 2026-02-28*
+[Code Weaver](../../README.md) > [Development](README.md) > Coding Standards
+> *Version: 1.0.1 | Last Updated: 2026-03-03*
 
 # Code Weaver Coding Standards
 
 **Authority**: This document defines the *non-negotiable* engineering standards for the Code Weaver project. Code that violates these rules will be rejected by the CI pipeline.
 
-> **How to Run Checks**: See **[Developer Guide: Pre-PR Checklist](developer_guide.md#pre-pr-checklist)** for the exact Docker commands to run lints, types, and tests.
+> **How to Run Checks**: See **[Frontend Code Quality](frontend_code_quality.md)** or **[Testing Strategy](testing_strategy.md)** for exact commands to run lints, types, and tests.
 
 ---
 
@@ -205,5 +205,5 @@ Dockerfiles are code. Treat them with the same respect.
 4.  **Healthchecks**: Every service must define a `healthcheck` so dependent services wait properly.
 
 ---
-[Back to Development](README.md) | [Back to Documentation Index](../README.md)
+[Back to Development](README.md) | [Back to Documentation Index](../../README.md)
 

@@ -1,5 +1,5 @@
-[Code Weaver](../README.md) > [Development](README.md) > Utilities
-> *Version: 0.7.2 | Last Updated: 2026-02-28*
+[Code Weaver](../../README.md) > [Development](README.md) > Utilities
+> *Version: 1.0.1 | Last Updated: 2026-03-03*
 
 # Utility Scripts
 
@@ -63,4 +63,4 @@ pip install -r utilities/requirements.txt
 
 ---
 
-[Back to Development](README.md) | [Back to Documentation Index](../README.md)
+[Back to Development](README.md) | [Back to Documentation Index](../../README.md)

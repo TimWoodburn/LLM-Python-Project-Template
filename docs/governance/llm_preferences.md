@@ -1,3 +1,6 @@
+[Code Weaver](../../README.md) > [Governance](README.md) > LLM Preferences
+> *Version: 1.0.1 | Last Updated: 2026-03-03*
+
 # LLM Generation Preferences & Architecture Principles
 
 This document serves as a "steering prompt" or set of preferences for Large Language Models (LLMs) when generating new projects, components, or feature increments within this repository. 
@@ -10,34 +13,62 @@ Whenever you ask an LLM to generate new code, reference this document to ensure 
 *   **E2E Preference**: For full-stack applications, prefer End-to-End (E2E) testing that mounts the full stack and asserts against real browser interactions over shallow unit tests of UI components.
 *   **State Isolation**: Ensure tests clean up their own state (e.g., using UUIDs for generated test objects) so they do not interfere with subsequent test runs.
 
-## 2. Decoupled Architecture
-*   **Logical vs Physical Separation**: When designing complex systems, explicitly separate the logical synthesis of the system (the data model, the topology) from the physical projection (the actual writing of files or HTML/React components).
-*   **Clear Boundaries**: Enforce strict separation of concerns. Do not mix business logic, database ORMs, and HTTP routing in the same file. Use modular blueprints or separate service layers.
+## 2. Decoupled Architecture & Layer Boundaries
+*   **Logical vs Physical Separation**: explicitly separate the logical synthesis of the system (the data model, the topology) from the physical projection (the actual writing of files or HTML/React components).
+*   **Clear Boundaries**: Enforce strict separation of concerns. Do not mix business logic, database ORMs, and HTTP routing in the same file. 
+*   **Explicit Restrictions**: 
+    *   Controllers/Routers may *only* call service-layer functions. They may not contain business logic.
+    *   The Service layer may not import HTTP frameworks.
+    *   Repositories/DAOs may not import business logic or controllers.
 
-## 3. Asynchronous Task Management
-*   **Heavy Workloads**: Any operation requiring significant I/O, computation, or external API calls should be shifted to an asynchronous worker queue (e.g., Redis-backed task managers like Celery, or explicitly managed worker threads).
+## 3. Asynchronous Task Management & Logging
+*   **Heavy Workloads**: Any operation requiring significant I/O, computation, or external API calls should be shifted to an asynchronous worker queue.
+*   **Job Constraints**: Every async job record must contain strict lifecycle states (pending, running, failed, complete), start/end timestamps, a payload hash, and explicit retry semantics.
 *   **Client Polling**: The frontend should immediately receive a `202 Accepted` and a Job ID, and poll for completion, rather than holding HTTP connections open.
+*   **Structured Logging**: All services must use structured logs (JSON). Errors must include correlation IDs and must not swallow exceptions; propagate them with context.
 
-## 4. State & Storage Management
+## 4. State, Storage, & Migrations
 *   **Ephemeral Environments**: Rely on `.env` files and avoid hardcoding environment variables or magic numbers inside configurations.
-*   **Stateless Services**: Backend application servers (like Flask, Express, or Spring) should be stateless. All session data, job states, and project hierarchies must be stored in external systems (Redis, PostgreSQL, MinIO/S3).
-*   **Pluggable Interfaces**: When writing storage or cache layers, generate abstract classes or interfaces (e.g., `JobStore`, `StorageProvider`) rather than tightly coupling to a specific implementation like Redis or S3 right away.
+*   **Stateless Services**: Backend application servers should be stateless. All session data, job states, and project hierarchies must be stored in external systems (Redis, PostgreSQL, MinIO/S3).
+*   **Pluggable Interfaces**: When writing storage or cache layers, generate abstract classes or interfaces (e.g., `JobStore`, `StorageProvider`).
+*   **Database Migrations**: Schema changes must strictly include migration files (e.g., Alembic, Prisma). Do not modify schema definitions without generating a corresponding migration.
 
-## 5. Tooling Ecosystem & Docker Patterns
-Whenever the LLM generates build systems or pipelines, it should favor **Docker Compose** for orchestrating the local development environment and strictly adhere to these proven patterns:
+## 5. Idempotency & Safety
+*   **Preserve Structure**: When regenerating a file, preserve existing structure unless explicitly instructed to refactor. Never delete or rename files unless explicitly instructed.
+*   **Secrets**: All secrets must be read from environment variables. Never embed API keys, tokens, or passwords in generated code. Always provide automated `.env.example` files when generating new services.
 
-*   **The "Dedicated Tester" Pattern**: Instead of running tests on the host OS or rebuilding containers for every test, configure a `tester` Docker service that maps the source volume (`.:/app`) and stays alive (`command: tail -f /dev/null`). All linters and tests should be executed *inside* this container (e.g., `docker compose exec tester pytest`).
-*   **The Anonymous Node Modules Trick**: When binding a host directory to a Node.js container (`.:/app`), Windows/Mac host OS binaries can overwrite Linux binaries in the container's `node_modules` (breaking things like `esbuild`). Always add an anonymous volume explicitly for `node_modules` (e.g., `- /app/node_modules`) to mask the host directory and preserve the Linux binaries.
-*   **Wait-For-It Healthchecks**: Do not rely solely on Docker's `depends_on`. Integration test containers (like Playwright) must implement an explicit wait loop (e.g., `sh -c "until wget -qO- http://web:80/ >/dev/null 2>&1; do sleep 2; done"`) to guarantee dependencies are actually serving HTTP traffic before tests execute.
+## 6. Canonical Repository Structure
+Unless instructed otherwise, default to the following canonical layout for generated projects:
+*   `src/` or `app/` for core application code.
+*   `tests/` for all test suites.
+*   `infra/` for Docker, Compose, and Terraform definitions.
+*   `docs/` for human and LLM documentation.
+*   `docs/LLM-Analysis/` for AI scratchpads and generation plans.
+
+## 7. Tooling Ecosystem & Docker Patterns
+Whenever you generate build systems or pipelines, favor **Docker Compose** for orchestrating the local development environment and strictly adhere to these proven patterns:
+
+*   **The "Dedicated Tester" Pattern**: Instead of running tests on the host OS or rebuilding containers for every test, configure a `tester` Docker service that maps the source volume (`.:/app`) and stays alive. All linters and tests should be executed *inside* this container (e.g., `docker compose exec tester pytest`).
+*   **The Anonymous Node Modules Trick**: When binding a host directory to a Node.js container (`.:/app`), Windows/Mac host OS binaries can overwrite Linux binaries in the container's `node_modules`. Always add an anonymous volume explicitly for `node_modules` (e.g., `- /app/node_modules`).
+*   **Wait-For-It Healthchecks**: Integration test containers must implement an explicit wait loop to guarantee dependencies are actually serving HTTP traffic before tests execute. Every infrastructure service must also define a `healthcheck`.
 
 For languages:
 *   **Strict Typing**: Always generate TypeScript over JavaScript, and enforce `strict: true`. In Python, use `Mypy` type hints aggressively.
 *   **Standardized Formatting**: Ensure Prettier, ESLint, and Ruff configurations are generated and respected.
 
-## 6. LLM Working Directory
-*   **Plans and Analysis**: All LLM-generated implementation plans, architectural analyses, and scratchpad documents must be explicitly placed in the `docs/LLM-Analysis/` directory.
-*   **Version Control Excluded**: This directory is explicitly ignored by version control to prevent repository bloat with transient AI thought processes.
+## 8. Documentation & Breadcrumbs
+Documents serve as explicit "breadcrumbs" for subsequent LLM sessions and junior engineers.
+*   **Diagrams**: Explicitly enforce the use of **Mermaid** diagrams for flow, state, and relationship visualizations.
+*   **Architecture Scope**: Architecture documents must *only* focus on high-level design. Exclude low-level implementation details.
+*   **API Definitions**: If APIs exist, explicit API documentation must be created.
+*   **Navigation**: All generated documents must be navigable. Ensure breadcrumbs at the top and explicit footer links routing back to `README.md`.
+*   **Versioning**: Instruct yourself to run `utilities/add_version_tags.py` to apply versioning to any newly created or significantly modified maintenance and reference documents.
+*   **Verification**: All documentation changes must pass `utilities/verify_docs.py` cleanly.
 
-## 7. Early Quality Gates
+## 9. Early Quality Gates
 *   **Continuous Quality**: Code quality checking (linting, type checking, formatting) must be imposed from the very beginning of the project development cycle.
 *   **LLM Sensor**: The output of these quality tools must be actively monitored by the LLM during development incrementally to catch and correct architectural or syntactical drift immediately.
+
+---
+
+[Back to Governance](README.md) | [Back to Documentation Index](../../README.md)

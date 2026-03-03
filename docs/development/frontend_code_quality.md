@@ -1,12 +1,11 @@
-[Code Weaver](../README.md) > [Development](README.md) > Frontend Code Quality
-> *Version: 0.7.2 | Last Updated: 2026-02-28*
+[Code Weaver](../../README.md) > [Development](README.md) > Frontend Code Quality
+> *Version: 1.0.1 | Last Updated: 2026-03-03*
 
 # Frontend Code Quality
 
 This document describes the tools that enforce frontend code quality, how to run each check locally, and what the rules mean in practice.
 
-For the *standards themselves* (naming, component structure, TypeScript patterns) see **[Coding Standards § 3](code_weaver_coding_standards.md#3-frontend-typescript-standards)**.
-For *testing* see **[Frontend Testing](frontend_testing.md)**.
+For the *standards themselves* (naming, component structure, TypeScript patterns) see **[Coding Standards](coding_standards.md)**.
 
 ---
 
@@ -212,10 +211,8 @@ This means **every committed file is automatically formatted and linted** on sys
 
 ## See Also
 
-- **[Coding Standards](code_weaver_coding_standards.md)** — naming conventions, component structure, TypeScript rules
-- **[Frontend Testing](frontend_testing.md)** — Playwright E2E suite
-- **[Developer Guide](developer_guide.md)** — full project setup and workflow
+- **[Coding Standards](coding_standards.md)** — naming conventions, component structure, TypeScript rules
 - `eslint.config.js`, `.prettierrc`, `knip.config.ts`, `tsconfig.app.json` — config files (in-repo)
 
 ---
-[Back to Development](README.md) | [Back to Documentation Index](../README.md)
+[Back to Development](README.md) | [Back to Documentation Index](../../README.md)
