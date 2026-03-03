@@ -1,0 +1,21 @@
+version: "3.8"
+
+services:
+  tester:
+    build:
+      context: .
+      dockerfile: Dockerfile.tester
+    volumes:
+      - .:/app
+    environment:
+      - PYTHONPATH=/app
+  
+  # Example backend service (uncomment when building real app)
+  # backend:
+  #   build: .
+  #   ports:
+  #     - "8000:8000"
+  #   volumes:
+  #     - .:/app
+  #   environment:
+  #     - ENV=dev

@@ -1,0 +1,32 @@
+FROM python:3.10-slim-bullseye
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install python tooling
+# We install standard tools globally in the tester container.
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir \
+    pytest \
+    pytest-cov \
+    pytest-watch \
+    pytest-mock \
+    mypy \
+    ruff \
+    bandit \
+    radon \
+    vulture \
+    types-requests \
+    types-redis
+
+# Expect the app code to be mounted at /app at runtime
+# Copy requirements if using requirements.txt or pyproject.toml
+# COPY pyproject.toml .
+# RUN pip install -e .
+
+CMD ["pytest"]
