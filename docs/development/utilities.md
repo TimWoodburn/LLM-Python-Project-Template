@@ -13,7 +13,7 @@ This script automatically adds or updates a version and date tag to all markdown
 ```bash
 python utilities/add_version_tags.py [--version 0.5.0] [--date 2024-01-01]
 ```
-It reads the version from `package.json` by default.
+**Important**: By default, the script reads the latest Git tag (`git describe --tags`). If you are preparing a new release and haven't created the git tag yet, you **must** supply the `--version` argument (e.g., `--version 1.0.2`), otherwise it will stamp the documents with the *previous* version. It only falls back to `package.json` if Git is unavailable.
 
 ---
 
