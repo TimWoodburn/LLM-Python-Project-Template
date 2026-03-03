@@ -1,4 +1,6 @@
-# LLM-Derived Python Project Template
+# ${REPO_NAME}
+
+${REPO_DESCRIPTION}
 
 This repository serves as a starting template for new projects primarily generated or heavily assisted by Large Language Models (LLMs). It contains boilerplate documentation, standards, and verification utilities to ensure high quality from day one.
 
@@ -19,12 +21,3 @@ This repository serves as a starting template for new projects primarily generat
 * **`verify_docs.py`**: A python script that asserts all documentation follows the documentation_standards, including link checks, mermaid checks, and structural verification.
 * **`add_version_tags.py`**: A helper script to keep document versions up-to-date.
 * **`requirements.txt`**: Python requirements for the utility scripts.
-
-## Using this Template in Gitea
-
-Gitea supports Repository Templates! When you create a new repository in Gitea, select this repository from the **Template Repository** dropdown. 
-
-All files and folder structures will automatically copy over to the new repository, giving you an immediate, rigorous baseline to start building.
-
-### Variable Injection
-If desired, you can create a `.gitea/template` file in this repository to automatically replace strings (like project names) when a new repository is created. Refer to the Gitea documentation for advanced templating usage.
