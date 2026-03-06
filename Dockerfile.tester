@@ -22,7 +22,8 @@ RUN pip install --no-cache-dir --upgrade pip && \
     radon \
     vulture \
     types-requests \
-    types-redis
+    types-redis \
+    structlog
 
 # Expect the app code to be mounted at /app at runtime
 # Copy requirements if using requirements.txt or pyproject.toml

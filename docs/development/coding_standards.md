@@ -49,6 +49,14 @@ We follow **PEP 8** with strict enforcement.
 *   **Safety**:
     *   No "Bare Excepts" (`except:` is banned; must use `except Exception:`).
     *   No unused variables or imports (dead code).
+*   **Logging** (enforced by Ruff rule `T201`):
+    *   `print()` is **banned**. All output must go through `get_logger()` from `app.logging`.
+    *   *Bad*: `print(f"Created item {item.id}")`
+    *   *Good*: `log.info("item_created", item_id=str(item.id))`
+    *   Use consistent `event=` strings (greppable constants, not sentences).
+    *   Pass context as keyword arguments — never embed values in the event string.
+    *   Use `exc_info=True` on error/exception calls to attach the full traceback.
+    *   See **[Logging Strategy](logging.md)** for the full usage guide and debug commands.
 
 ### 2.3 Complexity Thresholds (Hard Limits)
 We enforce simple code using **Ruff McCabe checks** and **Radon**.

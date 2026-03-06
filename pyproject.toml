@@ -2,6 +2,9 @@
 name = "${REPO_NAME}"
 version = "0.1.0"
 description = "${REPO_DESCRIPTION}"
+dependencies = [
+    "structlog>=24.0",   # Structured logging — required by app/logging/
+]
 
 [tool.ruff]
 line-length = 120

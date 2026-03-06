@@ -14,6 +14,7 @@ This repository serves as a starting template for new projects primarily generat
 * **`coding_standards.md`**: Unforgiving complexity and readability limits for Python and TypeScript code.
 * **`frontend_code_quality.md`**: Guide for a strict TS/ESLint frontend tooling stack.
 * **`documentation_standards.md`**: Rules for structural documentation elements.
+* **`logging.md`**: Structured logging setup, `request_id` correlation, and agent-assisted debug commands.
 * **`testing_strategy.md`**: A conceptual framework outlining containerized testing, coverage, and best practices.
 * **`utilities.md`**: A guide to using the validation/metric scripts provided in the `utilities/` folder.
 

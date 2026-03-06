@@ -9,8 +9,14 @@ services:
       - .:/app
     environment:
       - PYTHONPATH=/app
-  
-  # Example backend service (uncomment when building real app)
+      # Logging — use "pretty" for readable dev output, "json" for CI/production.
+      - LOG_FORMAT=pretty
+      - LOG_LEVEL=debug
+      - SERVICE_NAME=tester
+
+  # Example backend service (uncomment when building real app).
+  # LOG_FORMAT=json in production so every line is a parseable JSON object.
+  # SERVICE_NAME lets you identify this container in `docker compose logs`.
   # backend:
   #   build: .
   #   ports:
@@ -18,4 +24,7 @@ services:
   #   volumes:
   #     - .:/app
   #   environment:
-  #     - ENV=dev
+  #     - PYTHONPATH=/app
+  #     - LOG_FORMAT=pretty     # change to "json" in CI / production
+  #     - LOG_LEVEL=info
+  #     - SERVICE_NAME=backend
