@@ -11,7 +11,7 @@ DOCS_DIR = (Path(__file__).parent.parent / "docs").resolve()
 UNICODE_ICON_PATTERN = re.compile(r"[\u2600-\u26ff\U0001f300-\U0001f5ff\U0001f600-\U0001f64f\U0001f680-\U0001f6ff\U0001f900-\U0001f9ff]")
 LINK_PATTERN = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
 IMAGE_PATTERN = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
-BREADCRUMB_PATTERN = re.compile(r"^\[Code Weaver\]\(.*README\.md\) > ")
+BREADCRUMB_PATTERN = re.compile(r"^\[[^\]]+\]\(.*README\.md\) > ")
 HEADER_PATTERN = re.compile(r"^(#{1,6})\s+(.*)")
 
 # Exclusion List

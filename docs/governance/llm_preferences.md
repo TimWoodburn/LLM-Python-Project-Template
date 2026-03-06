@@ -1,4 +1,4 @@
-[Code Weaver](../../README.md) > [Governance](README.md) > LLM Preferences
+[${REPO_NAME}](../../README.md) > [Governance](README.md) > LLM Preferences
 > *Version: 1.0.2 | Last Updated: 2026-03-03*
 
 # LLM Generation Preferences & Architecture Principles

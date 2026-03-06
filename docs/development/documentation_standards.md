@@ -1,9 +1,9 @@
-[Code Weaver](../../README.md) > [Development](README.md) > Documentation Standards
+[${REPO_NAME}](../../README.md) > [Development](README.md) > Documentation Standards
 > *Version: 1.0.2 | Last Updated: 2026-03-03*
 
 # Documentation Standards
 
-This document defines the standards for writing, organizing, and maintaining documentation in Code Weaver.
+This document defines the standards for writing, organizing, and maintaining documentation in \${REPO_NAME}.
 
 ## 1. Principles
 1.  **breadcrumbs**: Documents serve as explicit "breadcrumbs" for subsequent LLM sessions and junior engineers. Write them to be easily adoption-able.

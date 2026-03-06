@@ -1,9 +1,9 @@
-[Code Weaver](../../README.md) > [Development](README.md) > Coding Standards
+[${REPO_NAME}](../../README.md) > [Development](README.md) > Coding Standards
 > *Version: 1.0.2 | Last Updated: 2026-03-03*
 
-# Code Weaver Coding Standards
+# \${REPO_NAME} Coding Standards
 
-**Authority**: This document defines the *non-negotiable* engineering standards for the Code Weaver project. Code that violates these rules will be rejected by the CI pipeline.
+**Authority**: This document defines the *non-negotiable* engineering standards for the \${REPO_NAME} project. Code that violates these rules will be rejected by the CI pipeline.
 
 > **How to Run Checks**: See **[Frontend Code Quality](frontend_code_quality.md)** or **[Testing Strategy](testing_strategy.md)** for exact commands to run lints, types, and tests.
 

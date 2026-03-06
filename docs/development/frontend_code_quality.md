@@ -1,4 +1,4 @@
-[Code Weaver](../../README.md) > [Development](README.md) > Frontend Code Quality
+[${REPO_NAME}](../../README.md) > [Development](README.md) > Frontend Code Quality
 > *Version: 1.0.2 | Last Updated: 2026-03-03*
 
 # Frontend Code Quality

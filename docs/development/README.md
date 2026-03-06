@@ -1,4 +1,4 @@
-[Code Weaver](../../README.md) > Development Overview
+[${REPO_NAME}](../../README.md) > Development Overview
 > *Version: 1.0.2 | Last Updated: 2026-03-03*
 
 # Development Standards
@@ -16,4 +16,4 @@ This directory contains the core development rules and utilities necessary to co
 *   **[Utilities](utilities.md)**: A guide to using the validation/metric scripts provided in the `utilities/` folder (e.g., `verify_docs.py`).
 
 ---
-[Back to Code Weaver Index](../../README.md)
+[Back to \${REPO_NAME} Index](../../README.md)
