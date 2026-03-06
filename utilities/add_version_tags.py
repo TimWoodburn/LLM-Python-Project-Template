@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).parent.parent
 DOCS_DIR = PROJECT_ROOT / "docs"
 PACKAGE_JSON = PROJECT_ROOT / "package.json"
 
-BREADCRUMB_PATTERN = re.compile(r"^\[Code Weaver\].*? > ")
+BREADCRUMB_PATTERN = re.compile(r"^\[[^\]]+\].*? > ")
 VERSION_TAG_PATTERN = re.compile(r"^> \*Version: (.*?) \| Last Updated: (.*?)\*$")
 
 def get_current_version():
