@@ -1,0 +1,49 @@
+FROM python:3.10-slim-bullseye
+
+WORKDIR /app
+
+# ── System dependencies ────────────────────────────────────────────────────────
+# curl: download Syft binary
+# jq:   pretty-print JSON reports in the entrypoint
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    jq \
+    && rm -rf /var/lib/apt/lists/*
+
+# ── Syft — SPDX SBOM generator (Anchore) ──────────────────────────────────────
+# Installed as a binary; not a Python package.
+# Pin the version to ensure reproducible quality gate results.
+ARG SYFT_VERSION=v1.19.0
+RUN curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh \
+    | sh -s -- -b /usr/local/bin ${SYFT_VERSION}
+
+# ── Python quality tools ───────────────────────────────────────────────────────
+# Group A: Code quality (same as tester; quality gate also validates source)
+# Group B: Dependency & supply chain
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir \
+    # Group A — code quality
+    ruff \
+    mypy \
+    bandit \
+    radon \
+    vulture \
+    types-requests \
+    types-redis \
+    structlog \
+    # Group B — supply chain & compliance
+    pip-audit \
+    detect-secrets \
+    pip-licenses \
+    cyclonedx-bom
+
+# ── Entrypoint ─────────────────────────────────────────────────────────────────
+COPY quality_entrypoint.sh /usr/local/bin/quality_entrypoint.sh
+RUN chmod +x /usr/local/bin/quality_entrypoint.sh
+
+# Output artefacts are written to /output — mount a host volume here.
+# docker compose --profile quality run --rm quality
+# Artefacts land in ./quality-output/ on the host.
+VOLUME ["/output"]
+
+CMD ["/usr/local/bin/quality_entrypoint.sh"]

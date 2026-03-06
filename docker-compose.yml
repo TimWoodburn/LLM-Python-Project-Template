@@ -14,9 +14,41 @@ services:
       - LOG_LEVEL=debug
       - SERVICE_NAME=tester
 
+  # ── Quality Gate ────────────────────────────────────────────────────────────
+  # Runs the full quality gate: lint, types, security, CVE scan, secrets scan,
+  # licence compliance, CycloneDX SBOM (cyclonedx-bom), SPDX SBOM (syft).
+  #
+  # Usage:
+  #   docker compose --profile quality run --rm quality
+  #
+  # Artefacts are written to ./quality-output/ on the host.
+  # Exit 0 = all checks passed. Exit 1 = one or more failed.
+  quality:
+    profiles: ["quality"]
+    build:
+      context: .
+      dockerfile: Dockerfile.quality
+    volumes:
+      - .:/app:ro                        # source read-only
+      - ./quality-output:/output         # artefacts written here
+    environment:
+      - OUTPUT_DIR=/output
+
   # Example backend service (uncomment when building real app).
   # LOG_FORMAT=json in production so every line is a parseable JSON object.
   # SERVICE_NAME lets you identify this container in `docker compose logs`.
+  # backend:
+  #   build: .
+  #   ports:
+  #     - "8000:8000"
+  #   volumes:
+  #     - .:/app
+  #   environment:
+  #     - PYTHONPATH=/app
+  #     - LOG_FORMAT=pretty     # change to "json" in CI / production
+  #     - LOG_LEVEL=info
+  #     - SERVICE_NAME=backend
+
   # backend:
   #   build: .
   #   ports:
