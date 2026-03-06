@@ -1,5 +1,5 @@
-[${REPO_NAME}](../README.md) > [Governance](README.md) > LLM Adoption Policy
-> *Version: 1.0.3 | Last Updated: 2026-03-06*
+[${REPO_NAME}](../../README.md) > [Governance](README.md) > LLM Adoption Policy
+> *Version: 1.0.4 | Last Updated: 2026-03-06*
 
 # LLM-GENERATED PRODUCT ADOPTION POLICY
 **Version 1.0 | February 2026**

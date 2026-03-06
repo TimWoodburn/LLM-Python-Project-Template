@@ -1,5 +1,5 @@
 [${REPO_NAME}](../../README.md) > [Development](README.md) > Frontend Code Quality
-> *Version: 1.0.3 | Last Updated: 2026-03-06*
+> *Version: 1.0.4 | Last Updated: 2026-03-06*
 
 # Frontend Code Quality
 
@@ -151,20 +151,7 @@ docker compose --profile e2e run --rm playwright sh -c "npm run lint:dead"
 | All `@radix-ui/*` packages | Peer-deps of the excluded Shadcn components |
 | Other Shadcn peers | `cmdk`, `date-fns`, `vaul`, `zod`, `recharts`, etc. |
 
-### Known remaining findings
 
-Six exported interfaces in `config.ts`, `preciseModeStore.ts`, and `ComponentConfigPanel.tsx` show as unused externally. They are retained as public API surface for potential consumers (e.g., test fixtures, future integrations):
-
-```
-ComponentConfigPanelProps   src/components/config/ComponentConfigPanel.tsx
-PreciseStoreState           src/store/preciseModeStore.ts
-GeneratedCodebase           src/types/config.ts
-System                      src/types/config.ts
-Subsystem                   src/types/config.ts
-Component                   src/types/config.ts
-```
-
-To remove their public surface, change `export interface` to `interface` in those files.
 
 ### Safe deletion workflow
 

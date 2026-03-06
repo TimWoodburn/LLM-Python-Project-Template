@@ -1,5 +1,5 @@
 [${REPO_NAME}](../../README.md) > [Development](README.md) > Utilities
-> *Version: 1.0.3 | Last Updated: 2026-03-06*
+> *Version: 1.0.4 | Last Updated: 2026-03-06*
 
 # Utility Scripts
 
@@ -44,23 +44,6 @@ python utilities/verify_docs.py
 ### Dealing with "Duplicate Headers"
 The verification script is permissive regarding duplicate headers (e.g., multiple `#### Example` headers are allowed). However, ensure each header is contextually clear.
 
----
 
-## 2. Verify Metrics (`verify_metrics.py`)
-
-This script validates the JSON output of the code analysis engine against the expected schema.
-
-### Usage
-```bash
-python utilities/verify_metrics.py
-```
-
-### Dependencies
-Requires dependencies listed in `utilities/requirements.txt`:
-```bash
-pip install -r utilities/requirements.txt
-```
-
----
 
 [Back to Development](README.md) | [Back to Documentation Index](../../README.md)

@@ -1,5 +1,5 @@
 [${REPO_NAME}](../../README.md) > [Development](README.md) > Documentation Standards
-> *Version: 1.0.3 | Last Updated: 2026-03-06*
+> *Version: 1.0.4 | Last Updated: 2026-03-06*
 
 # Documentation Standards
 
@@ -28,19 +28,19 @@ This document defines the standards for writing, organizing, and maintaining doc
     *   `### Subsection`
 *   **Anchors**: Headers are automatically anchored. Use relatively stable names.
 
-### 3.4 Verification Tags
+### 3.2 Verification Tags
 *   **Version Tag**: Every document must include a version tag block below the breadcrumbs to track currency.
     ```markdown
     > *Version: 0.5.0 | Last Updated: 2026-02-16*
     ```
 *   **Validation**: `verify_docs.py` enforces the presence of this tag.
 
-### 3.2 Links
+### 3.3 Links
 *   **Relative Links**: Always use relative paths (`../folder/file.md`), never absolute paths.
 *   **Validation**: All links are validated by `verify_docs.py`.
 *   More details on the validator: **[Utilities & Verification](utilities.md)**.
 
-### 3.3 Diagrams (Mermaid)
+### 3.4 Diagrams (Mermaid)
 We use **Mermaid** for all diagrams.
 *   **Code Blocks**: Use a code block with the `mermaid` language identifier.
 *   **Validation**: The script checks for syntax errors and empty blocks.

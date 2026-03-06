@@ -1,5 +1,5 @@
 [${REPO_NAME}](../../README.md) > Governance Overview
-> *Version: 1.0.3 | Last Updated: 2026-03-06*
+> *Version: 1.0.4 | Last Updated: 2026-03-06*
 
 # Governance & Policies
 

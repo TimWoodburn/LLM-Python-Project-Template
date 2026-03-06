@@ -35,9 +35,7 @@ def configure_logging() -> None:
         # Pull bound context vars (e.g. request_id) set by middleware.
         structlog.contextvars.merge_contextvars,
         # Stamp every line with the service name from the environment.
-        structlog.processors.CallsiteParameterAdder(
-            [structlog.processors.CallsiteParameter.FUNC_NAME]
-        ),
+        structlog.processors.CallsiteParameterAdder([structlog.processors.CallsiteParameter.FUNC_NAME]),
         structlog.stdlib.add_log_level,
         structlog.processors.TimeStamper(fmt="iso", utc=True),
         # Inject service name as a fixed bound value.

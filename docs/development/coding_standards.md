@@ -1,9 +1,9 @@
 [${REPO_NAME}](../../README.md) > [Development](README.md) > Coding Standards
-> *Version: 1.0.3 | Last Updated: 2026-03-06*
+> *Version: 1.0.4 | Last Updated: 2026-03-06*
 
-# \${REPO_NAME} Coding Standards
+# ${REPO_NAME} Coding Standards
 
-**Authority**: This document defines the *non-negotiable* engineering standards for the \${REPO_NAME} project. Code that violates these rules will be rejected by the CI pipeline.
+**Authority**: This document defines the *non-negotiable* engineering standards for the ${REPO_NAME} project. Code that violates these rules will be rejected by the CI pipeline.
 
 > **How to Run Checks**: See **[Frontend Code Quality](frontend_code_quality.md)** or **[Testing Strategy](testing_strategy.md)** for exact commands to run lints, types, and tests.
 
@@ -68,7 +68,7 @@ We enforce simple code using **Ruff McCabe checks** and **Radon**.
 | **Max Locals** | **15** | Use helper functions to reduce scope. |
 | **Max Statements**| **50** | A function should do *one* thing. |
 | **Cyclomatic Complexity** | **< 10** | (Radon Score A). |
-| **Maintainability Idx** | **> 50?** | (Radon MI). If low, refactor immediately. |
+| **Maintainability Idx** | **> 50** | (Radon MI). If low, refactor immediately. |
 | **Security Risk** | **Zero** | (Bandit). No `eval()`, `exec()`, or weak crypto. |
 
 ### 2.4 Documentation Format (Google Style)

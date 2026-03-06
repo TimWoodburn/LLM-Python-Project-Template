@@ -1,5 +1,5 @@
 [${REPO_NAME}](../../README.md) > [Development](README.md) > Quality Gate
-> *Version: 1.0.3 | Last Updated: 2026-03-06*
+> *Version: 1.0.4 | Last Updated: 2026-03-06*
 
 # Quality Gate
 
@@ -143,6 +143,17 @@ Before any version tag or release:
 4. **Both SBOMs must be generated**: Both `sbom.cdx.json` and `sbom.spdx.json` must be present and non-empty.
 5. **SBOM counts must align**: A discrepancy >10% between CycloneDX and SPDX component counts must be investigated and documented before release.
 6. **Do not suppress**: Never add `# noqa`, `# type: ignore`, or bandit `# nosec` without a documented justification comment on the same line.
+
+---
+
+## 8. Development Notes on Quality Gate Structure
+
+The Quality Gate has been hardened based on insights from stress-testing against vulnerability-bloated codebases:
+
+1. **Line Endings**: The `Dockerfile.quality` explicitly runs `dos2unix` against the entrypoint script. This prevents Windows host CRLF (`\r\n`) endings from causing `/usr/bin/env bash\r: No such file` errors when copying the script into the Linux container.
+2. **Bash Abort Traps (`set -e`)**: Tools like `radon`, `vulture`, `detect-secrets`, and `pip-licenses` are explicitly trapped with `|| true` in the entrypoint. This catches their non-zero exit codes when findings occur, satisfying `set -e` and ensuring the script continues to the CVE and SBOM generation phases instead of dying silently.
+3. **Read-Only Safeties**: The generator runs against a read-only `/app` volume. To prevent `ruff` from crashing when attempting to write AST caches, it is forced to run with `--no-cache`.
+4. **Terminal Noise Scrubbing**: Tools like `detect-secrets` occasionally emit stdout terminal warnings (e.g. if a git environment is missing) that corrupt standard JSON redirection. The gate scrubs these headers by piping the output through `sed -n '/^{/,$p'`. Massive outputs from `syft`, `cyclonedx`, and `pip-audit` are additionally parsed and indented explicitly through `jq .` to ensure humans can read them.
 
 ---
 

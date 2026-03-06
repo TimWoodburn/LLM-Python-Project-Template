@@ -25,7 +25,7 @@ fail()  { echo "  ✗ FAIL: $1"; FAILED=1; }
 
 # ── A. Ruff — lint & format check ─────────────────────────────────────────────
 separator "A. Lint & Format (ruff)"
-if ruff check /app --output-format=text 2>&1 | tee "${OUTPUT_DIR}/ruff_report.txt"; then
+if ruff check /app --output-format=concise --no-cache 2>&1 | tee "${OUTPUT_DIR}/ruff_report.txt"; then
     pass "ruff"
 else
     fail "ruff — see ${OUTPUT_DIR}/ruff_report.txt"
@@ -50,17 +50,17 @@ fi
 
 # ── D. Radon — cyclomatic complexity ──────────────────────────────────────────
 separator "D. Complexity (radon)"
-radon cc /app/app -a -nb 2>&1 | tee "${OUTPUT_DIR}/radon_report.txt"
+radon cc /app/app -a -nb 2>&1 | tee "${OUTPUT_DIR}/radon_report.txt" || true
 pass "radon (review report for grade C or below)"
 
 # ── E. Vulture — dead code ────────────────────────────────────────────────────
 separator "E. Dead Code (vulture)"
-vulture /app/app 2>&1 | tee "${OUTPUT_DIR}/vulture_report.txt"
+vulture /app/app 2>&1 | tee "${OUTPUT_DIR}/vulture_report.txt" || true
 pass "vulture (review report for unused code)"
 
 # ── F. pip-audit — CVE scan (Python dependencies) ─────────────────────────────
 separator "F. Dependency CVE Scan (pip-audit)"
-if pip-audit --format=json --output="${OUTPUT_DIR}/pip_audit_report.json" 2>&1; then
+if pip-audit --format=json 2>&1 | jq . > "${OUTPUT_DIR}/pip_audit_report.json"; then
     VULN_COUNT=$(cat "${OUTPUT_DIR}/pip_audit_report.json" | jq '[.dependencies[].vulns[]] | length')
     if [ "${VULN_COUNT}" -eq 0 ]; then
         pass "pip-audit — no vulnerabilities found"
@@ -73,7 +73,7 @@ fi
 
 # ── G. detect-secrets — secrets scan ──────────────────────────────────────────
 separator "G. Secrets Scan (detect-secrets)"
-detect-secrets scan /app 2>&1 | tee "${OUTPUT_DIR}/secrets_scan.json"
+detect-secrets scan /app 2>&1 | sed -n '/^{/,$p' | tee "${OUTPUT_DIR}/secrets_scan.json" || true
 SECRET_COUNT=$(cat "${OUTPUT_DIR}/secrets_scan.json" | jq '[.results | to_entries[].value[]] | length')
 if [ "${SECRET_COUNT}" -eq 0 ]; then
     pass "detect-secrets — no secrets detected"
@@ -83,15 +83,15 @@ fi
 
 # ── H. pip-licenses — licence compliance ──────────────────────────────────────
 separator "H. Licence Compliance (pip-licenses)"
-pip-licenses --format=json --output-file="${OUTPUT_DIR}/pip_licenses.json" 2>&1
-pip-licenses --format=plain-vertical 2>&1 | tee "${OUTPUT_DIR}/pip_licenses.txt"
+pip-licenses --format=json --output-file="${OUTPUT_DIR}/pip_licenses.json" 2>&1 || true
+pip-licenses --format=plain-vertical 2>&1 | tee "${OUTPUT_DIR}/pip_licenses.txt" || true
 pass "pip-licenses — licence matrix written to ${OUTPUT_DIR}/pip_licenses.json"
 
 # ── I. cyclonedx-bom — CycloneDX SBOM ────────────────────────────────────────
 separator "I. SBOM — CycloneDX (cyclonedx-bom)"
 if cyclonedx-py environment \
     --output-format=json \
-    --outfile="${OUTPUT_DIR}/sbom/sbom.cdx.json" 2>&1; then
+    --output-file=/dev/stdout 2>&1 | jq . > "${OUTPUT_DIR}/sbom/sbom.cdx.json"; then
     pass "cyclonedx-bom — CycloneDX SBOM written to ${OUTPUT_DIR}/sbom/sbom.cdx.json"
 else
     fail "cyclonedx-bom — CycloneDX SBOM generation failed"
@@ -100,7 +100,7 @@ fi
 # ── J. Syft — SPDX SBOM ───────────────────────────────────────────────────────
 separator "J. SBOM — SPDX (syft)"
 if syft dir:/app \
-    -o "spdx-json=${OUTPUT_DIR}/sbom/sbom.spdx.json" 2>&1; then
+    -o spdx-json 2>&1 | jq . > "${OUTPUT_DIR}/sbom/sbom.spdx.json"; then
     pass "syft — SPDX SBOM written to ${OUTPUT_DIR}/sbom/sbom.spdx.json"
 else
     fail "syft — SPDX SBOM generation failed"

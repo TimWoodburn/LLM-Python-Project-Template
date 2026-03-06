@@ -8,6 +8,8 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl \
     jq \
+    dos2unix \
+    git \
     && rm -rf /var/lib/apt/lists/*
 
 # ── Syft — SPDX SBOM generator (Anchore) ──────────────────────────────────────
@@ -39,7 +41,8 @@ RUN pip install --no-cache-dir --upgrade pip && \
 
 # ── Entrypoint ─────────────────────────────────────────────────────────────────
 COPY quality_entrypoint.sh /usr/local/bin/quality_entrypoint.sh
-RUN chmod +x /usr/local/bin/quality_entrypoint.sh
+RUN dos2unix /usr/local/bin/quality_entrypoint.sh && \
+    chmod +x /usr/local/bin/quality_entrypoint.sh
 
 # Output artefacts are written to /output — mount a host volume here.
 # docker compose --profile quality run --rm quality

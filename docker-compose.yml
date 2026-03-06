@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   tester:
     build:
@@ -37,18 +35,6 @@ services:
   # Example backend service (uncomment when building real app).
   # LOG_FORMAT=json in production so every line is a parseable JSON object.
   # SERVICE_NAME lets you identify this container in `docker compose logs`.
-  # backend:
-  #   build: .
-  #   ports:
-  #     - "8000:8000"
-  #   volumes:
-  #     - .:/app
-  #   environment:
-  #     - PYTHONPATH=/app
-  #     - LOG_FORMAT=pretty     # change to "json" in CI / production
-  #     - LOG_LEVEL=info
-  #     - SERVICE_NAME=backend
-
   # backend:
   #   build: .
   #   ports:
