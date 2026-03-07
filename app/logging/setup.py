@@ -15,6 +15,7 @@ from __future__ import annotations
 import logging
 import os
 import sys
+from typing import Any
 
 import structlog
 
@@ -71,9 +72,7 @@ def configure_logging() -> None:
         stream=sys.stdout,
         level=log_level,
     )
-
-
-def get_logger(name: str | None = None) -> structlog.stdlib.BoundLogger:
+def get_logger(name: str | None = None) -> Any:
     """Return a structlog logger, optionally named.
 
     Usage::

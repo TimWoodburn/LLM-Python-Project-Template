@@ -1,7 +1,5 @@
-import os
 import re
 from pathlib import Path
-from typing import Dict, List, Set, Tuple
 
 # Configuration
 # Resolve docs dir relative to this script's location
@@ -36,18 +34,18 @@ def slugify(text: str) -> str:
     return text
 
 
-def parse_anchors(file_path: Path) -> Tuple[Set[str], List[str]]:
+def parse_anchors(file_path: Path) -> tuple[set[str], list[str]]:
     """
     Parses a markdown file to extract all header anchors.
     Returns:
-        anchors (Set[str]): Set of valid slugs.
-        issues (List[str]): List of duplicate header issues.
+        anchors (set[str]): Set of valid slugs.
+        issues (list[str]): List of duplicate header issues.
     """
     anchors = set()
     issues = []
 
     try:
-        with open(file_path, "r", encoding="utf-8") as f:
+        with open(file_path, encoding="utf-8") as f:
             content = f.read()
 
         lines = content.splitlines()
@@ -55,7 +53,7 @@ def parse_anchors(file_path: Path) -> Tuple[Set[str], List[str]]:
         seen_slugs = {}  # slug -> count
         in_code_block = False
 
-        for i, line in enumerate(lines):
+        for line in lines:
             stripped = line.strip()
 
             # Toggle code block state
@@ -88,7 +86,7 @@ def parse_anchors(file_path: Path) -> Tuple[Set[str], List[str]]:
     return anchors, issues
 
 
-def check_mermaid_block(block: str, line_offset: int) -> List[str]:
+def check_mermaid_block(block: str, line_offset: int) -> list[str]:
     """
     Validates a Mermaid diagram block using heuristic checks.
     """
@@ -159,7 +157,7 @@ def check_mermaid_block(block: str, line_offset: int) -> List[str]:
     return issues
 
 
-def verify_file(file_path: Path, all_anchors: Dict[Path, Set[str]]) -> List[str]:
+def verify_file(file_path: Path, all_anchors: dict[Path, set[str]]) -> list[str]:  # noqa: C901
     """
     Verifies a single markdown file for compliance standards.
     """
@@ -174,7 +172,7 @@ def verify_file(file_path: Path, all_anchors: Dict[Path, Set[str]]) -> List[str]
 
     issues = []
     try:
-        with open(file_path, "r", encoding="utf-8") as f:
+        with open(file_path, encoding="utf-8") as f:
             content = f.read()
             lines = content.splitlines()
     except Exception as e:
@@ -243,7 +241,8 @@ def verify_file(file_path: Path, all_anchors: Dict[Path, Set[str]]) -> List[str]
             if target_path in all_anchors:
                 if target_anchor not in all_anchors[target_path]:
                     issues.append(
-                        f"Broken Anchor Link: {link_text} -> {link_target} (File exists, but header '{target_anchor}' not found)"
+                        f"Broken Anchor Link: {link_text} -> {link_target} "
+                        f"(File exists, but header '{target_anchor}' not found)"
                     )
             else:
                 # Target might not be a markdown file we parsed (e.g. source code)
@@ -273,10 +272,10 @@ def verify_file(file_path: Path, all_anchors: Dict[Path, Set[str]]) -> List[str]
         has_version_tag = False
 
         # Look in the first 10 lines
-        VERSION_TAG_PATTERN = re.compile(r"^> \*Version: .*? \| Last Updated: .*?\*$")
+        version_pattern = re.compile(r"^> \*Version: .*? \| Last Updated: .*?\*$")
 
         for i in range(min(10, len(lines))):
-            if VERSION_TAG_PATTERN.match(lines[i].strip()):
+            if version_pattern.match(lines[i].strip()):
                 has_version_tag = True
                 break
 

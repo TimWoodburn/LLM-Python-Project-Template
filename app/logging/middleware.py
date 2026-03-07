@@ -65,7 +65,7 @@ from app.logging.setup import get_logger
 log = get_logger(__name__)
 
 
-class RequestLoggingMiddleware(BaseHTTPMiddleware):
+class RequestLoggingMiddleware(BaseHTTPMiddleware):  # type: ignore[misc]
     """Starlette/FastAPI middleware that wires request logging end-to-end."""
 
     async def dispatch(self, request: Request, call_next: Callable[..., Response]) -> Response:

@@ -10,19 +10,20 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     jq \
     dos2unix \
     git \
+    cloc \
     && rm -rf /var/lib/apt/lists/*
 
 # ── Syft — SPDX SBOM generator (Anchore) ──────────────────────────────────────
 # Installed as a binary; not a Python package.
 # Pin the version to ensure reproducible quality gate results.
-ARG SYFT_VERSION=v1.19.0
+ARG SYFT_VERSION=v1.42.1
 RUN curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh \
     | sh -s -- -b /usr/local/bin ${SYFT_VERSION}
 
 # ── Python quality tools ───────────────────────────────────────────────────────
 # Group A: Code quality (same as tester; quality gate also validates source)
 # Group B: Dependency & supply chain
-RUN pip install --no-cache-dir --upgrade pip && \
+RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
     pip install --no-cache-dir \
     # Group A — code quality
     ruff \

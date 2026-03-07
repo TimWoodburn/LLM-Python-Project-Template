@@ -1,6 +1,5 @@
 import argparse
 import json
-import os
 import re
 from datetime import datetime
 from pathlib import Path
@@ -31,16 +30,16 @@ def get_current_version():
     except Exception:
         # Fallback to package.json
         try:
-            with open(PACKAGE_JSON, "r") as f:
+            with open(PACKAGE_JSON) as f:
                 data = json.load(f)
                 return data.get("version", "0.0.0")
         except Exception:
             return "0.0.0"
 
 
-def process_file(file_path: Path, version: str, date_str: str, check_only: bool = False) -> bool:
+def process_file(file_path: Path, version: str, date_str: str, check_only: bool = False) -> bool:  # noqa: C901
     try:
-        with open(file_path, "r", encoding="utf-8") as f:
+        with open(file_path, encoding="utf-8") as f:
             lines = f.readlines()
     except Exception as e:
         print(f"Error reading {file_path}: {e}")
