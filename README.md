@@ -4,11 +4,12 @@ ${REPO_DESCRIPTION}
 
 This repository serves as a starting template for new projects primarily generated or heavily assisted by Large Language Models (LLMs). It contains boilerplate documentation, standards, and verification utilities to ensure high quality from day one.
 
+> **Note to Engineer:** This template is a strict, generic baseline. Depending on the context of your specific implementation (e.g., a heavy FastAPI web service vs. a data processing cron job), you are expected to manually amend the dependencies, adjust the Docker configuration, and supply your own organizational adoption/HR policies to suit your project.
+
 ## What's Included
 
 ### 1. Governance (`docs/governance/`)
-* **`llm_adoption_policy.md`**: The official 5-phase SOP for adopting LLM-generated code into human ownership.
-* **`llm_preferences.md`**: Default architectural and testing preferences given to LLMs to ensure code conforms to enterprise standards (Containerized Testing, Async Management, Decoupled Logic).
+* **`llm_preferences.md`**: Default architectural and testing preferences given to LLMs to ensure code conforms to enterprise standards (Containerized Testing, Async Management, Decoupled Logic). Includes contextual escape hatches for heavy web frameworks.
 
 ### 2. Standards (`docs/development/`)
 * **`coding_standards.md`**: Unforgiving complexity and readability limits for Python and TypeScript code.

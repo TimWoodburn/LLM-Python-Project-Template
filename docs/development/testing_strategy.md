@@ -1,5 +1,5 @@
 [${REPO_NAME}](../../README.md) > [Development](README.md) > Testing Strategy
-> *Version: 1.0.4 | Last Updated: 2026-03-06*
+> *Version: 1.1.0 | Last Updated: 2026-03-07*
 
 # Testing Strategy
 
