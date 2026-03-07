@@ -23,31 +23,18 @@ RUN curl -sSfL https://raw.githubusercontent.com/anchore/syft/main/install.sh \
 # ── Python quality tools ───────────────────────────────────────────────────────
 # Group A: Code quality (same as tester; quality gate also validates source)
 # Group B: Dependency & supply chain
+COPY utilities/requirements-quality.txt .
 RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
-    pip install --no-cache-dir \
-    # Group A — code quality
-    ruff \
-    mypy \
-    bandit \
-    radon \
-    vulture \
-    types-requests \
-    types-redis \
-    structlog \
-    # Group B — supply chain & compliance
-    pip-audit \
-    detect-secrets \
-    pip-licenses \
-    cyclonedx-bom
+    pip install --no-cache-dir -r requirements-quality.txt
 
 # ── Entrypoint ─────────────────────────────────────────────────────────────────
-COPY quality_entrypoint.sh /usr/local/bin/quality_entrypoint.sh
-RUN dos2unix /usr/local/bin/quality_entrypoint.sh && \
-    chmod +x /usr/local/bin/quality_entrypoint.sh
+COPY quality_gate.py /usr/local/bin/quality_gate.py
+RUN dos2unix /usr/local/bin/quality_gate.py && \
+    chmod +x /usr/local/bin/quality_gate.py
 
 # Output artefacts are written to /output — mount a host volume here.
 # docker compose --profile quality run --rm quality
 # Artefacts land in ./quality-output/ on the host.
 VOLUME ["/output"]
 
-CMD ["/usr/local/bin/quality_entrypoint.sh"]
+CMD ["/usr/local/bin/quality_gate.py"]

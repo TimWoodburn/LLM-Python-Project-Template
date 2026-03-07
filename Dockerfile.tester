@@ -11,20 +11,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Install python tooling
 # We install standard tools globally in the tester container.
+COPY utilities/requirements-tester.txt .
 RUN pip install --no-cache-dir --upgrade pip setuptools wheel && \
-    pip install --no-cache-dir \
-    pytest \
-    pytest-cov \
-    pytest-watch \
-    pytest-mock \
-    mypy \
-    ruff \
-    bandit \
-    radon \
-    vulture \
-    types-requests \
-    types-redis \
-    structlog
+    pip install --no-cache-dir -r requirements-tester.txt
 
 # Expect the app code to be mounted at /app at runtime
 # Copy requirements if using requirements.txt or pyproject.toml

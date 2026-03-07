@@ -55,6 +55,7 @@ Whenever you generate build systems or pipelines, favor **Docker Compose** for o
 For languages:
 *   **Strict Typing**: Always generate TypeScript over JavaScript, and enforce `strict: true`. In Python, use `Mypy` type hints aggressively.
 *   **Standardized Formatting**: Ensure Prettier, ESLint, and Ruff configurations are generated and respected.
+*   **Scripting & Orchestration**: Prohibit the creation of long, complex Bash/Shell scripts for orchestration pipelines or tooling. Always favor native Python (`.py`) scripts utilizing the `subprocess` module to guarantee maintainability, robust parsing, and cross-platform determinism.
 
 ## 8. Documentation & Breadcrumbs
 Documents serve as explicit "breadcrumbs" for subsequent LLM sessions and junior engineers.
