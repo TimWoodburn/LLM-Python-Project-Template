@@ -1,5 +1,5 @@
 [${REPO_NAME}](../../README.md) > [Governance](README.md) > LLM Preferences
-> *Version: 1.1.0 | Last Updated: 2026-03-07*
+> *Version: 1.1.1 | Last Updated: 2026-03-08*
 
 # LLM Generation Preferences & Architecture Principles
 
@@ -90,8 +90,10 @@ This template is a strict, generic baseline. If your implementation requires hea
 
 *   **Dependency Scope Collisions**: 
     If you add complex application dependencies to the runtime `requirements.txt` (like `fastapi` or `spacy`), you **must** ensure their sub-dependencies do not collide with the locked versions in `utilities/requirements-tester.txt` inside the Docker `tester` container. If the dependency graph becomes complex, strongly consider adopting a modern resolver like `uv` or `pip-tools` to create a unified lockfile, rather than blindly stacking `pip install` commands.
+*   **Environment Topology & Service Discovery**:
+    Do not assume services are reachable at `127.0.0.1`. In a containerized ecosystem, you **must** use Docker service names (e.g., `http://backend:8000`) for internal communication. See `docs/development/networking.md` for the topology map.
 *   **Mypy Strictness & Pydantic**: 
-    The baseline Mypy configuration is exceptionally strict. If you introduce `Pydantic` (e.g., via FastAPI), Mypy will throw extensive errors (`Class cannot subclass "BaseModel"`). You **must** install `pydantic` in the tester environment and explicitly configure `[tool.pydantic-mypy]` and `[tool.mypy.plugins]` in a `pyproject.toml` file. Do not litter business logic with `# type: ignore` overrides simply to pass the gate.
+    The baseline Mypy configuration is exceptionally strict. If you introduce `Pydantic` (e.g., via FastAPI), Mypy will throw extensive errors (`Class cannot subclass "BaseModel"`). You **must** install `pydantic` in the tester environment and uncomment the `pydantic.mypy` plugin presets provided in `pyproject.toml`. Do not litter business logic with `# type: ignore` overrides simply to pass the gate.
 *   **Framework Primitives**: 
     Do not assume the baseline template provides web-server primitives. If you build a web API that handles file uploads or forms, you must explicitly include standard libraries like `python-multipart` to the core requirements.
 

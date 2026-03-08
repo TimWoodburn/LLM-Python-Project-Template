@@ -43,6 +43,14 @@ warn_unused_configs = true
 disallow_untyped_defs = true
 disallow_incomplete_defs = true
 
+# Contextual Presets: Uncomment below if using Pydantic / FastAPI
+# plugins = ["pydantic.mypy"]
+
+# [tool.pydantic-mypy]
+# init_forbid_extra = true
+# init_typed = true
+# warn_required_dynamic_aliases = true
+
 [tool.coverage.run]
 source = ["app"]
 branch = true

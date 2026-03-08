@@ -18,7 +18,14 @@ This repository serves as a starting template for new projects primarily generat
 * **`logging.md`**: Structured logging setup, `request_id` correlation, and agent-assisted debug commands.
 * **`quality_gate.md`**: Ten-check quality gate — lint, types, security, CVE, secrets, licences, and dual SBOM (CycloneDX + SPDX).
 * **`testing_strategy.md`**: A conceptual framework outlining containerized testing, coverage, and best practices.
+* **`networking.md`**: Understanding Docker service discovery and avoiding the "localhost" trap.
 * **`utilities.md`**: A guide to using the validation/metric scripts provided in the `utilities/` folder.
+
+## Path to Fullstack
+While this template is a generic Python baseline, it is designed to be the "Engine" of a larger system. If you are adding an Nginx Proxy or a Frontend:
+1.  **Switch to Service Names:** Ensure all inter-container communication uses Docker service names instead of `localhost` (see [Networking Guide](docs/development/networking.md)).
+2.  **Unified Context:** If your dependency graph becomes complex, move from `pip` to `uv` or `pip-tools` as outlined in [LLM Preferences](docs/governance/llm_preferences.md).
+3.  **Governance:** As your project matures, add your own organizational `LLM_ADOPTION_POLICY.md` to define human-ownership boundaries.
 
 ### 3. Utilities (`utilities/`)
 * **`verify_docs.py`**: A python script that asserts all documentation follows the documentation_standards, including link checks, mermaid checks, and structural verification.
